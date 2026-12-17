@@ -72,6 +72,9 @@ The template gets improvements — new payment-app fixes, features, dependency b
 2. It merges the latest template, **keeps your `chai.config.yaml` and every file in `public/` you changed or added** (your photo, your own social card, your CNAME), checks the result still builds, and opens a **pull request**. Template files in `public/` you never touched, such as the favicon, are updated to the template's newest version, and a template file you deleted stays deleted.
 3. Review the diff, and **Merge** — your page redeploys automatically.
 
+> [!IMPORTANT]
+> If the template changed its own GitHub Actions files, the update **can't** include those — GitHub never lets automation write `.github/workflows/`, no matter what you tick. It gives you two links per file instead: the template's version to copy, and the right editor in your repo to paste it into. To stop doing that by hand, see **`TEMPLATE_PAT`** below.
+
 A green tick on the run means the update is *ready*, not that it is live: the update sits on a branch until you merge the pull request. Every run tells you what is left to do in its summary — open **Actions** → the run, and read the box at the top.
 
 **Don't want to review anything?** Tick **Apply straight to main** on the Run workflow form. The update still has to build and pass tests first, but if it does, it goes onto your live page without a pull request and redeploys on its own. Tick it per run — there's no setting that makes it permanent, on purpose. Two things to know before you use it: you won't see the diff, so if you've edited any source file yourself you won't be told it was replaced by the template's version; and if anything blocks the direct push, the run quietly falls back to opening a pull request.
@@ -79,11 +82,10 @@ A green tick on the run means the update is *ready*, not that it is live: the up
 A few things to know:
 - It only ever changes template code, never your config or your assets — your UPI ID is safe.
 - It always uses the same branch, `template-update`, so update branches never pile up — running it again just updates the same pull request. To delete that branch after you merge, tick **Settings → General → Pull Requests → Automatically delete head branches**.
-- If the template changed its own GitHub Actions files, the update **can't** include those — GitHub never lets automation write `.github/workflows/`, no matter what you tick. It gives you two links per file instead: the template's version to copy, and the right editor in your repo to paste it into. To stop doing that by hand, see **`TEMPLATE_PAT`** below.
 - If you've edited component source yourself (say, to remove the footer links), those files get the template's version back. That path is for creators who only edit config; if you're editing code, you'll want to resolve those merges yourself.
 
 ### Optional: let updates carry workflow files too (`TEMPLATE_PAT`)
-Only worth doing if the copy-by-hand step above annoys you. It trades a one-time setup for a token that will eventually expire.
+Only worth doing if the copy-by-hand step in the box above annoys you. It trades a one-time setup for a token that will eventually expire.
 
 1. [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new) → **Fine-grained token**.
 2. **Repository access:** *Only select repositories* → pick your page's repo, and nothing else.
