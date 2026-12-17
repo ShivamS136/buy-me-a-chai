@@ -142,6 +142,9 @@ describe('PayZone — the experimental deeplink (mobile only)', () => {
     const link = screen.getByRole('link', { name: /Pay directly/ });
     expect(link).toHaveAttribute('href', INTENT.uri);
     expect(screen.getByText(strings.payDirectlyWarning)).toBeInTheDocument();
+    // The floating "experimental" tag is part of the link, so assistive tech hears
+    // the caveat in the name itself, not only in the description below.
+    expect(link).toHaveAccessibleName(`${strings.payDirectly} ${strings.experimentalTag}`);
   });
 
   it('never shows the deeplink on desktop, where a upi:// link is a no-op', () => {

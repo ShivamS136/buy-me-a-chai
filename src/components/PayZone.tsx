@@ -138,22 +138,31 @@ export function PayZone({ intent, errors, qr }: PayZoneProps): JSX.Element {
             )}
           </div>
 
-          {/* Experimental deeplink — mobile only, deliberately the quietest thing
-              here. A `upi://` link is a no-op on desktop, and on mobile it works in
-              only a few apps; the caveat below sets that expectation up front. */}
+          {/* Experimental deeplink — mobile only. A `upi://` link is a no-op on
+              desktop, and on mobile it works in only a few apps; the caveat below
+              sets that expectation up front. It is styled exactly like Copy/Save
+              (ADR-050) — never an accent fill — and the "experimental" pill floating
+              over its top-right corner is what marks it as the best-effort path. The
+              pill sits inside the link so it stays part of the accessible name. */}
           {isMobile && (
-            <div className="w-full border-t border-chai-line pt-4 text-center">
+            <div className="w-full border-t border-chai-line pt-5 text-center">
               <a
                 href={intent.uri}
                 aria-describedby={warningId}
                 onClick={() => {
-                  track({ name: 'pay_clicked', method: 'deeplink', amount: payableRupees });
+                  track({
+                    name: 'pay_clicked',
+                    method: 'deeplink',
+                    amount: payableRupees,
+                  });
                 }}
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-chai-muted transition-colors hover:text-chai-accent"
+                className="relative inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-chai-line text-[14px] font-semibold text-chai-ink transition-colors hover:border-chai-accent hover:text-chai-accent"
               >
                 <Smartphone aria-hidden="true" className="h-4 w-4" />
                 {strings.payDirectly}
-                <span className="rounded-full border border-chai-line px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                {/* Keeps the accessible name "Pay directly experimental", not
+                    "Pay directlyexperimental"; a flex container doesn't render it. */}{' '}
+                <span className="absolute -top-2 right-2 rounded-full bg-chai-accent-soft px-2 py-0.5 text-[10px] font-bold uppercase leading-none tracking-wide text-chai-accent-strong ring-2 ring-chai-surface">
                   {strings.experimentalTag}
                 </span>
               </a>
