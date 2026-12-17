@@ -6,6 +6,15 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+## [1.1.2] — 2026-12-17
+
+### Changed
+- **A bigger favicon.** The browser-tab icon drops the beige circle behind the glass and is cropped tight, so the glass fills far more of the tab. On a dark browser tab its outline turns light so it stays visible.
+- **A shorter glass in every icon.** The favicon, the header logo and the home-screen icon all use a slightly shorter glass. The header logo and home-screen icon keep their circle, now with the heart inside it. The social card is unchanged.
+- **Setup guide:** the note that template updates can't include workflow files is now a highlighted box in SETUP.md instead of a bullet that was easy to miss.
+
+> **Updating:** if you're already on 1.1.1's updater and never replaced `public/favicon.svg`, **Update from template** brings in the new favicon on its own. Still on an older updater? See 1.1.1 below first.
+
 ## [1.1.1] — 2026-12-17
 
 ### Fixed
@@ -45,7 +54,8 @@ First public release: a zero-commission, self-hosted UPI donation page. Fork the
 
 UPI QR path confirmed on GPay and PhonePe on real devices.
 
-[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.2...HEAD
+[1.1.2]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ShivamS136/buy-me-a-chai/releases/tag/v1.0.0
