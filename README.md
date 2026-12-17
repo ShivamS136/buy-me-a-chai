@@ -71,6 +71,7 @@ To rebrand: override the `branding` block in [`chai.config.yaml`](chai.config.ya
 | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack & structure |
 | [DECISIONS.md](docs/DECISIONS.md) | Why things are the way they are (ADRs) |
 | [ROADMAP.md](docs/ROADMAP.md) | v0 → v1 → v2 |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each release, and how to update |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | PRs welcome — start here |
 
 ## Tech

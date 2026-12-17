@@ -1,0 +1,48 @@
+# Changelog
+
+What changed in each release of buy-me-a-chai, written for creators running their own page. Every release is also on [GitHub Releases](https://github.com/ShivamS136/buy-me-a-chai/releases).
+
+To get a release, run **Update from template** from your repo's Actions tab ([SETUP.md](docs/SETUP.md#keeping-up-with-the-template-optional)). Versions follow [semver](https://semver.org): a **major** bump means `chai.config.yaml` changed in a way you must act on, and its entry says exactly what to do.
+
+## [Unreleased]
+
+### Fixed
+- **Template updates now refresh `public/` files you never touched.** Before, the updater kept your whole `public/` folder exactly as it was, so the template's favicon and social card never reached existing pages. Now it goes file by file: files you replaced or added (your photo, your own card, your CNAME) are still kept, files you never changed are updated to the template's newest version, and a template file you deleted stays deleted. The update's pull request lists what it refreshed (ADR-051).
+  - **To get this fix:** the updater can't change its own workflow file, so copy the template's [`update-template.yml`](https://github.com/ShivamS136/buy-me-a-chai/blob/main/.github/workflows/update-template.yml) into `.github/workflows/` in your repo (or set up `TEMPLATE_PAT`, see SETUP.md). Then run **Update from template** again; that run picks up v1.1.0's new favicon and social card too.
+
+### Added
+- This changelog.
+
+## [1.1.0] — 2026-12-17
+
+### Added
+- **Theme menu in the header.** Visitors pick **System / Light / Dark**. Their choice is remembered in their browser and applied before the page draws, so the wrong theme never flashes. Nothing is sent anywhere (ADR-049).
+- **The chai glass is the brand.** The cutting-chai glass with its heart of steam, from the social card, is now the header logo (it follows the theme), the favicon, and a new home-screen icon (`public/apple-touch-icon.png`).
+
+### Changed
+- **`theme.mode` is now the default, not a lock.** First-time visitors still see the mode you set, but they can switch. `auto` behaves exactly as before.
+- **Pay directly is a real button.** It's styled like Copy UPI ID and Save QR, with a small **experimental** tag on its corner. The caveat underneath is unchanged, and it's still mobile-only (ADR-050).
+- **Cleaner header:** the "Buy Me A *Chai*" two-colour wordmark, a divider before the "Create your support page" button, and tighter spacing on small phones.
+
+### Fixed
+- **Social card glass:** `og.png`'s glass now has a visible base, and its lines no longer cross.
+
+> **Updating from 1.0.0:** existing pages keep their old `public/favicon.svg` and `public/og.png` until the [Unreleased] fix above is in place. Until then, copy the two files from the template's [`public/`](https://github.com/ShivamS136/buy-me-a-chai/tree/main/public) folder by hand. Skip this if you made your own.
+
+## [1.0.0] — 2026-08-07
+
+First public release: a zero-commission, self-hosted UPI donation page. Fork the template, edit `chai.config.yaml`, and deploy to GitHub Pages or Vercel for free. Donors pay you directly via UPI.
+
+### Added
+- **Config-driven page** from `chai.config.yaml`, validated at build time (P0.1).
+- **Live UPI QR**, regenerated on every amount or note change and downloadable as a PNG (P0.5).
+- **Pay zone** with QR, Copy UPI ID and a `upi://` deeplink (P0.5–P0.7).
+- **Static export** that works on a GitHub Pages subpath and on Vercel (P0.8–P0.9).
+- **Optional analytics**, off by default with zero network calls when disabled, plus a PostHog adapter (P0.11).
+- **One-click template updates** for creators who have already deployed.
+
+UPI QR path confirmed on GPay and PhonePe on real devices.
+
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/ShivamS136/buy-me-a-chai/releases/tag/v1.0.0

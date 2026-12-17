@@ -1,6 +1,6 @@
 # CONFIG.md — `chai.config.yaml` schema
 
-This file is the **public API** of buy-me-a-chai. Creators edit only this (plus assets in `public/`). Breaking changes to this schema require a major version bump and a migration note in the changelog.
+This file is the **public API** of buy-me-a-chai. Creators edit only this (plus assets in `public/`). Breaking changes to this schema require a major version bump and a migration note in the [changelog](../CHANGELOG.md).
 
 The config is **YAML, not code** (ADR-030). Your editor reads `chai.schema.json` — via the `# yaml-language-server: $schema=./chai.schema.json` line at the top of the file — and gives you autocomplete, inline field docs on hover, and a red underline on a mistyped key, in VS Code *and* in GitHub's web editor. The values are validated with Zod at **build time** by the `chai-config` Vite plugin and handed to the page as a plain object, so neither Zod nor a YAML parser ships in the browser bundle. `chai.schema.json` is generated from the Zod schema (`pnpm gen:schema`); CI fails if it drifts.
 

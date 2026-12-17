@@ -47,6 +47,7 @@ Lint and format are Biome: `pnpm lint` to check, `pnpm lint:fix` to autofix.
 - [ ] Builds correctly with subpath: `BASE_PATH=/buy-me-a-chai/ pnpm build`
 - [ ] Docs updated if behavior/config changed (CONFIG.md for schema, COMPAT.md for device findings)
 - [ ] New ADR proposed in DECISIONS.md if you changed a decided direction
+- [ ] User-visible change? Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)
 
 ## Code of conduct
 

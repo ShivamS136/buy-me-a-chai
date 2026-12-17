@@ -19,6 +19,7 @@ Owner: `shivams136`. Canonical repo: `github.com/shivams136/buy-me-a-chai`.
 | `docs/ANALYTICS.md` | Event contract (3 events, fixed properties) + PostHog dashboard spec + `scripts/posthog-dashboard.mjs` |
 | `docs/DECISIONS.md` | ADRs. **Do not re-litigate decided items; add a new ADR to change one.** |
 | `docs/ROADMAP.md` | Phases v0/v1/v2 |
+| `CHANGELOG.md` | Creator-facing release history. Add user-visible changes under `[Unreleased]` in the same PR; a release moves them under a version heading |
 | `docs/SETUP.md` | Creator-facing setup guide (treat as a product surface — keep beginner-friendly) |
 
 ## Hard rules (never violate)
