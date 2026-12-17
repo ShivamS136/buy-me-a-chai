@@ -1,6 +1,17 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { contrastRatio, parseCssColor, type Rgb } from '../config/css-color.ts';
-import { ACCENT_STYLE_ID, accentThemeCss, applyTheme } from './theme.ts';
+import {
+  ACCENT_STYLE_ID,
+  accentThemeCss,
+  applyChoice,
+  applyTheme,
+  choiceFromMode,
+  currentChoice,
+  readStoredChoice,
+  storeChoice,
+  THEME_STORAGE_KEY,
+} from './theme.ts';
 
 const WHITE: Rgb = { r: 255, g: 255, b: 255, a: 1 };
 const DARK_SURFACE: Rgb = { r: 0x24, g: 0x1b, b: 0x14, a: 1 };
@@ -65,6 +76,17 @@ describe('applyTheme', () => {
   afterEach(() => {
     document.documentElement.removeAttribute('data-theme');
     document.getElementById(ACCENT_STYLE_ID)?.remove();
+    localStorage.clear();
+  });
+
+  it("lets the visitor's stored choice override the creator's mode", () => {
+    storeChoice('light');
+    applyTheme({ mode: 'dark', accent: '#C4622D' });
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    storeChoice('system');
+    applyTheme({ mode: 'dark', accent: '#C4622D' });
+    expect(document.documentElement.dataset.theme).toBeUndefined();
   });
 
   it('stamps data-theme for a forced mode', () => {
@@ -86,5 +108,57 @@ describe('applyTheme', () => {
 
     applyTheme({ mode: 'auto', accent: '#C4622D' });
     expect(document.getElementById(ACCENT_STYLE_ID)).toBeNull();
+  });
+});
+
+describe('visitor theme choice', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('data-theme');
+    localStorage.clear();
+    vi.restoreAllMocks();
+  });
+
+  it("maps the creator's mode to a menu choice", () => {
+    expect(choiceFromMode('auto')).toBe('system');
+    expect(choiceFromMode('light')).toBe('light');
+    expect(choiceFromMode('dark')).toBe('dark');
+  });
+
+  it("falls back to the creator's mode until the visitor picks", () => {
+    expect(readStoredChoice()).toBeNull();
+    expect(currentChoice('dark')).toBe('dark');
+    storeChoice('system');
+    expect(currentChoice('dark')).toBe('system');
+  });
+
+  it('ignores a stored value that is not a choice', () => {
+    localStorage.setItem(THEME_STORAGE_KEY, 'sepia');
+    expect(readStoredChoice()).toBeNull();
+    expect(currentChoice('auto')).toBe('system');
+  });
+
+  it('treats unavailable storage as "no choice", and survives failing writes', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError');
+    });
+    expect(readStoredChoice()).toBeNull();
+    expect(() => storeChoice('dark')).not.toThrow();
+  });
+
+  it('stamps light/dark and clears for system', () => {
+    applyChoice('dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    applyChoice('system');
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+  });
+
+  it("keeps index.html's pre-paint script on the same storage key", () => {
+    // The inline script cannot import the constant, so a rename would silently
+    // bring the flash back. This is what holds the two in step.
+    const html = readFileSync('index.html', 'utf8');
+    expect(html).toContain(`localStorage.getItem('${THEME_STORAGE_KEY}')`);
   });
 });

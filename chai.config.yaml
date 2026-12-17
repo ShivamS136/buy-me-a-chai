@@ -58,7 +58,8 @@ chai:
   allowDonorMessage: true
 
 theme:
-  # light / dark PIN the palette; auto follows the visitor's OS.
+  # The default palette: light / dark, or auto to follow the visitor's OS. Visitors
+  # can still switch it from the theme menu in the page header.
   mode: auto
   # The one palette knob (hex / rgb() / oklch()). Recolours the CTA, borders, focus
   # rings and accent text — never the off-white canvas, which is brand-locked.

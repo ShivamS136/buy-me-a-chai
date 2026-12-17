@@ -49,6 +49,9 @@
 
   --chai-warn: #8a5a12; /* 5.9:1 */
   --chai-error: #b3261e; /* 6.5:1 */
+
+  /* The brand mark's disc (ChaiMark) — og.png's warm halo. Decorative, no text. */
+  --chai-mark-disc: #f3ede2;
 }
 
 /* Dark palette — keep identical to :root[data-theme="dark"] below. */
@@ -69,6 +72,8 @@
 
     --chai-warn: #e3b778; /* 9.1:1 */
     --chai-error: #f2b8b5; /* 9.9:1 */
+
+    --chai-mark-disc: #33261b;
   }
 }
 
@@ -90,6 +95,8 @@
 
   --chai-warn: #e3b778;
   --chai-error: #f2b8b5;
+
+  --chai-mark-disc: #33261b;
 }
 
 /* Forced light (theme.mode: 'light') — the :root defaults already carry the

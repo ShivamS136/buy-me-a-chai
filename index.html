@@ -9,6 +9,20 @@
       name="description"
       content="A zero-commission, self-hosted UPI donation page. Your page, your VPA, your host."
     />
+    <!-- The visitor's theme pick from the masthead menu (ADR-049), applied before
+         first paint so a remembered light/dark choice never flashes the other one.
+         The key must match THEME_STORAGE_KEY in src/lib/theme.ts (tested). With no
+         stored pick, the creator's theme.mode stamped by chai-head stands. -->
+    <script>
+      try {
+        const chaiTheme = localStorage.getItem('chai-theme');
+        if (chaiTheme === 'light' || chaiTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', chaiTheme);
+        } else if (chaiTheme === 'system') {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

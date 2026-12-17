@@ -45,8 +45,9 @@ chai:                                 # the whole block is optional — every fi
   allowDonorMessage: true             # default true
 
 theme:
-  mode: auto                          # light | dark | auto (default). light/dark PIN the
-                                      # palette; auto follows the OS
+  mode: auto                          # light | dark | auto (default). The page's DEFAULT
+                                      # palette; auto follows the OS. Visitors can switch it
+                                      # from the masthead's theme menu (ADR-049)
   accent: '#C4622D'                   # hex / rgb() / oklch(); the ONLY palette knob (ADR-025).
                                       # Recolours the CTA, borders, focus rings + accent text —
                                       # never the canvas. Auto-darkened for buttons, lifted for
@@ -87,7 +88,7 @@ meta:
 | `chai.defaultNote` | ≤ 60 code points after trim (same unit the URI builder truncates on) | Build fails (message shows char count) |
 | `theme.accent` | hex (3/4/6/8), `rgb()`/`rgba()`, or a modern colour function (`oklch()`, `lab()`, …) which is accepted but not contrast-checked. Named colours (`teal`) are **not** supported — use a hex value | Build fails |
 | accent contrast vs surface | ≥ 3:1 (WCAG 1.4.11 non-text — the accent is a fill, not body text) | **Warn only** |
-| `theme.mode` | `light` \| `dark` \| `auto` (default). `light`/`dark` pin the palette via `data-theme`; the accent is derived into contrast-safe `-strong`/`-soft` tokens per surface (ADR-021) | Build fails on any other value |
+| `theme.mode` | `light` \| `dark` \| `auto` (default). The default palette: `light`/`dark` stamp `data-theme` at build, `auto` follows the OS. A visitor's own pick from the masthead theme menu is remembered in their browser and overrides it (ADR-049); the accent is derived into contrast-safe `-strong`/`-soft` tokens per surface (ADR-021) | Build fails on any other value |
 | core palette (bg / surface / ink) | Brand-locked — not configurable. Only `theme.accent` recolours the page, and never the canvas (ADR-025) | n/a (no such key) |
 | `analytics.apiKey` | Never written in the config — injected at build from `VITE_POSTHOG_KEY` (ADR-030). Empty/unset while a provider is set | Warn + analytics silently disabled (fork-safety) |
 | `analytics.host` | Your PostHog **ingestion** host — `https://eu.i.posthog.com` (default) or `https://us.i.posthog.com`. Must be `https://`. Must match the region your PostHog project lives in: a key sent to the wrong region is accepted with `200 OK` and then discarded, so a mismatch looks exactly like a working page with an empty dashboard (ADR-039) | Build fails on `http://` or a malformed URL. A **wrong region cannot be detected** — nothing warns |

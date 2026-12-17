@@ -4,11 +4,13 @@
  *
  * Two things happen here:
  *
- *  1. **Mode.** `mode: 'light' | 'dark'` pins the palette by stamping `data-theme`
- *     on `<html>`; `'auto'` (the default) removes it and lets the
- *     `prefers-color-scheme` media query in index.css decide. The build's
- *     `chai-head` plugin stamps the same attribute into the served HTML so a forced
- *     theme paints without a flash — this re-affirms it for `pnpm dev` and tests.
+ *  1. **Mode.** `light` / `dark` pins the palette by stamping `data-theme` on
+ *     `<html>`; `system` removes it and lets the `prefers-color-scheme` media query
+ *     in index.css decide. The creator's `theme.mode` is the *default*; a visitor's
+ *     own pick from the masthead's theme menu (ADR-049) is remembered in
+ *     localStorage and wins over it. Both are applied before first paint — the
+ *     creator's by the build's `chai-head` plugin, the visitor's by the inline
+ *     script in index.html — so this only re-affirms them for `pnpm dev` and tests.
  *
  *  2. **Accent.** A creator's `theme.accent` overrides `--chai-accent` and its
  *     derived `-strong` / `-soft` / `-ink` companions. The accent alone is not
@@ -158,16 +160,67 @@ export const accentThemeCss = (accent: string): string | null => {
   ].join('');
 };
 
-/** Stamps the mode and injects the accent override. No-op outside the browser. */
-export const applyTheme = (theme: ChaiTheme): void => {
+// ── Mode: the creator's default, the visitor's choice ───────────────────────────
+
+/** What the masthead's theme menu offers. `system` follows the visitor's OS. */
+export type ThemeChoice = 'system' | 'light' | 'dark';
+
+export const THEME_CHOICES: readonly ThemeChoice[] = ['system', 'light', 'dark'];
+
+/**
+ * localStorage key for the visitor's choice. The inline pre-paint script in
+ * index.html reads the same key — theme.test.ts asserts they stay in step.
+ */
+export const THEME_STORAGE_KEY = 'chai-theme';
+
+const isThemeChoice = (value: unknown): value is ThemeChoice =>
+  value === 'system' || value === 'light' || value === 'dark';
+
+/**
+ * The visitor's remembered choice, or `null` if they never picked one. Storage can
+ * throw (disabled cookies, some private modes) — that is just "no choice".
+ */
+export const readStoredChoice = (): ThemeChoice | null => {
+  try {
+    const value = globalThis.localStorage?.getItem(THEME_STORAGE_KEY);
+    return isThemeChoice(value) ? value : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Remembers the visitor's choice. Best-effort: a storage failure only costs memory. */
+export const storeChoice = (choice: ThemeChoice): void => {
+  try {
+    globalThis.localStorage?.setItem(THEME_STORAGE_KEY, choice);
+  } catch {
+    // The choice still applies for this visit; it just won't be remembered.
+  }
+};
+
+/** The creator's `theme.mode`, expressed as a menu choice. */
+export const choiceFromMode = (mode: ChaiTheme['mode']): ThemeChoice =>
+  mode === 'auto' ? 'system' : mode;
+
+/** The choice in force: the visitor's, else the creator's default. */
+export const currentChoice = (mode: ChaiTheme['mode']): ThemeChoice =>
+  readStoredChoice() ?? choiceFromMode(mode);
+
+/** Stamps (or clears) `data-theme` on `<html>`. No-op outside the browser. */
+export const applyChoice = (choice: ThemeChoice): void => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-
-  if (theme.mode === 'light' || theme.mode === 'dark') {
-    root.dataset.theme = theme.mode;
-  } else {
+  if (choice === 'system') {
     delete root.dataset.theme;
+  } else {
+    root.dataset.theme = choice;
   }
+};
+
+/** Stamps the mode in force and injects the accent override. No-op outside the browser. */
+export const applyTheme = (theme: ChaiTheme): void => {
+  if (typeof document === 'undefined') return;
+  applyChoice(currentChoice(theme.mode));
 
   const css = accentThemeCss(theme.accent);
   const existing = document.getElementById(ACCENT_STYLE_ID);

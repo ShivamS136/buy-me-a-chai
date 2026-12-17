@@ -124,6 +124,13 @@ export const strings = {
    * logotype rather than a heading.
    */
   brandName: 'Buy Me A Chai',
+  /**
+   * The same wordmark split for display: the last word is set in the accent, the
+   * two-colour wordmark of tapri signage that the social card uses too (DESIGN.md).
+   * Must join (with a space) to `brandName` — Masthead.test asserts it does.
+   */
+  brandNameLead: 'Buy Me A',
+  brandNameAccent: 'Chai',
   /** Skip link target: the payment card is the page's one job (DESIGN.md §1). */
   skipToPayment: 'Skip to payment',
   /** Label for the social-links row; the links themselves carry the brand names. */
@@ -150,6 +157,12 @@ export const strings = {
    * attribution, so it is referral-tagged like the rest (ADR-027).
    */
   createYourPage: 'Create your support page',
+  /** Masthead theme menu (ADR-049). The button's name carries the current choice. */
+  themeMenuLabel: 'Theme',
+  themeButtonLabel: (current: string): string => `Theme: ${current}`,
+  themeSystem: 'System',
+  themeLight: 'Light',
+  themeDark: 'Dark',
   /** Support-link label — the maker's name comes from `branding.maker` in the config. */
   supportMaker: (makerName: string): string => `Support ${makerName}`,
   /** Inbound referral chip, shown when the page is opened with `?ref=` / `?source=`. */

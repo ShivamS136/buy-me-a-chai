@@ -13,6 +13,10 @@ describe('Masthead', () => {
     expect(screen.getByRole('banner')).toHaveTextContent(strings.brandName);
   });
 
+  it('splits the wordmark into parts that rejoin to the brand name', () => {
+    expect(`${strings.brandNameLead} ${strings.brandNameAccent}`).toBe(strings.brandName);
+  });
+
   it('carries only referral-tagged "create your page" CTAs, and no support link', () => {
     render(<Masthead />);
     const banner = screen.getByRole('banner');

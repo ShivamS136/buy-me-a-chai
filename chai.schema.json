@@ -151,7 +151,7 @@
             "dark",
             "auto"
           ],
-          "description": "light / dark pin the palette; auto follows the visitor’s OS. Default auto."
+          "description": "Default palette: light / dark, or auto to follow the visitor’s OS. Visitors can switch it from the header’s theme menu. Default auto."
         },
         "accent": {
           "description": "Your accent colour (hex / rgb() / oklch()). The one palette knob — recolours the CTA, borders and links, never the off-white canvas.",

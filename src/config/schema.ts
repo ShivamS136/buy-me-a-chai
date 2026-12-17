@@ -490,7 +490,9 @@ const themeSchema = z
   .strictObject({
     mode: z
       .enum(['light', 'dark', 'auto'])
-      .describe('light / dark pin the palette; auto follows the visitor’s OS. Default auto.')
+      .describe(
+        'Default palette: light / dark, or auto to follow the visitor’s OS. Visitors can switch it from the header’s theme menu. Default auto.',
+      )
       .default('auto'),
     accent: accentSchema,
   })
