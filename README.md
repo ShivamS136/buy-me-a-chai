@@ -8,7 +8,7 @@
 
 **Zero commission. Zero platform. Zero signup. Your donation page, your UPI, your host.**
 
-A self-hosted "Buy Me a Chai" page for Indian creators. Fork it, edit one config file, deploy free on GitHub Pages or Vercel. Donors pay you **directly** over UPI — scan a QR, copy your UPI ID, or one-tap into their UPI app. No middleman ever touches the money, so no one can take a cut.
+A self-hosted "Buy Me a Chai" page for Indian creators. Create a repo from the template, edit one config file, deploy free on GitHub Pages or Vercel. Donors pay you **directly** over UPI — scan the QR or copy your UPI ID into any UPI app. No middleman ever touches the money, so no one can take a cut.
 
 > **Why not Buy Me a Coffee / buymeachai.in / chai4.me?** They sit between you and your supporters — commissions, bugs, privacy questions, platform risk. UPI P2P is already free and instant. This project just gives it a beautiful, embeddable face that *you* own.
 
@@ -20,7 +20,7 @@ A self-hosted "Buy Me a Chai" page for Indian creators. Fork it, edit one config
 
 - 🪙 **True 0% fees** — plain UPI P2P (`upi://pay` intents). We can't take a cut of what we never touch.
 - ⚡ **Live in ~15 min** — template repo → edit `chai.config.yaml` → push. [Setup guide](docs/SETUP.md).
-- 📱 **Works on every device** — live QR (desktop), UPI-app deeplink + Copy-UPI-ID (mobile), honest fallbacks where GPay/PhonePe block browser intents.
+- 📱 **Works on every device** — the live QR and Copy-UPI-ID lead everywhere, because they work in every UPI app. Phones also get an experimental one-tap **Pay directly** button, clearly labelled, since most UPI apps block browser payments to a personal UPI ID.
 - ☕ **Chai-priced presets** — name your own tiers ("Cutting chai · ₹20", "2 chai + chips · ₹100"); donors tap one or enter a custom amount, with a personal message.
 - 🧾 **Typed config, loud failures** — Zod-validated; a typo'd UPI ID fails the build, not your donors.
 - 📊 **Optional, privacy-first analytics** — off by default, and off means *absent*: a default build contains no tracking code to audit. Turn it on and you get three events, with autocapture and session recording switched off. No donor data, ever.
@@ -39,7 +39,7 @@ Or deploy to Vercel: [![Deploy with Vercel](https://vercel.com/button)](https://
 ## The honest fine print
 
 - **No payment confirmation.** UPI P2P has no callback API, so the page can't show "payment received" and analytics count *intent*, not income. This limitation is precisely why the whole thing can be free.
-- **Deeplinks are best-effort.** GPay/PhonePe restrict browser `upi://` intents to personal UPI IDs; the page detects likely failures and guides donors to QR / Copy-UPI-ID, which work everywhere.
+- **Deeplinks are best-effort.** Most UPI apps (GPay, PhonePe, Paytm, BHIM) block `upi://` payments launched from a browser to a personal UPI ID. So the page never leads with one: the QR and Copy UPI ID come first on every device, and the mobile-only **Pay directly** button is tagged *experimental* with a caveat that says so. Per-app results: [COMPAT.md](docs/COMPAT.md).
 - **Taxes:** gifts from non-relatives above ₹50,000/FY are taxable income in India. [Details](docs/SETUP.md#money--tax-notes-india).
 
 ## Who owns what — maker vs creator
