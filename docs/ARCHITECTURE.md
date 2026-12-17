@@ -45,7 +45,7 @@ buy-me-a-chai/
 │   ├── check-config.mts       # CI step: Zod-validate chai.config.yaml, exit 1 on failure
 │   ├── check-placeholder.mjs  # deploy gate: refuse to ship the unedited example (ADR-013)
 │   └── placeholder-detect.mjs # pure detection logic, unit-tested
-├── public/                    # avatar, favicon, og-image
+├── public/                    # avatar, favicon.svg + apple-touch-icon.png (the og.png glass), og-image
 └── src/
     ├── main.tsx
     ├── App.tsx
