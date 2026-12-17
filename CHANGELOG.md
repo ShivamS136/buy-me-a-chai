@@ -6,6 +6,8 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-17
+
 ### Fixed
 - **Template updates now refresh `public/` files you never touched.** Before, the updater kept your whole `public/` folder exactly as it was, so the template's favicon and social card never reached existing pages. Now it goes file by file: files you replaced or added (your photo, your own card, your CNAME) are still kept, files you never changed are updated to the template's newest version, and a template file you deleted stays deleted. The update's pull request lists what it refreshed (ADR-051).
   - **To get this fix:** the updater can't change its own workflow file, so copy the template's [`update-template.yml`](https://github.com/ShivamS136/buy-me-a-chai/blob/main/.github/workflows/update-template.yml) into `.github/workflows/` in your repo (or set up `TEMPLATE_PAT`, see SETUP.md). Then run **Update from template** again; that run picks up v1.1.0's new favicon and social card too.
@@ -27,7 +29,7 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 ### Fixed
 - **Social card glass:** `og.png`'s glass now has a visible base, and its lines no longer cross.
 
-> **Updating from 1.0.0:** existing pages keep their old `public/favicon.svg` and `public/og.png` until the [Unreleased] fix above is in place. Until then, copy the two files from the template's [`public/`](https://github.com/ShivamS136/buy-me-a-chai/tree/main/public) folder by hand. Skip this if you made your own.
+> **Updating from 1.0.0:** existing pages keep their old `public/favicon.svg` and `public/og.png` until you have [1.1.1]'s updater fix. Until then, copy the two files from the template's [`public/`](https://github.com/ShivamS136/buy-me-a-chai/tree/main/public) folder by hand. Skip this if you made your own.
 
 ## [1.0.0] — 2026-08-07
 
@@ -43,6 +45,7 @@ First public release: a zero-commission, self-hosted UPI donation page. Fork the
 
 UPI QR path confirmed on GPay and PhonePe on real devices.
 
-[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/ShivamS136/buy-me-a-chai/releases/tag/v1.0.0
