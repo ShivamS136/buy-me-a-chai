@@ -26,7 +26,7 @@ Open the file in GitHub's web editor (press `.` in your repo for the browser VS 
   decoration, so screen readers skip it and a chip without one is perfectly fine.
   The shipped ladder (₹20 / ₹50 / ₹100) is a fine starting point — rename it to your own shop.
 - Drop your photo at `public/avatar.png` (square, ≥ 256px) or remove the `avatar` line for an initials avatar.
-- **The shared-link picture** is already set up — `public/og.png` is what WhatsApp, X, LinkedIn and Slack show when someone shares your page. To use your own, replace that file with a 1200×630 image. Nothing to change in the config, and your version is kept when you pull template updates. The words beside it always say *your* name.
+- **The shared-link picture** is already set up — `public/og.png` is what WhatsApp, X, LinkedIn and Slack show when someone shares your page. To use your own, replace that file with a 1200×630 image. Nothing to change in the config, and your version is kept when you pull template updates. (If you keep the template's picture, updates bring you its newest version.) The words beside it always say *your* name.
 
 Commit to `main`. Full field reference: [CONFIG.md](./CONFIG.md).
 
@@ -69,7 +69,7 @@ The template gets improvements — new payment-app fixes, features, dependency b
 **Do this once:** new repos do not let Actions open pull requests. Go to **Settings → Actions → General → Workflow permissions**, tick **Allow GitHub Actions to create and approve pull requests**, and save. If you skip it the update still works — the run just finishes with a link for you to open the pull request yourself, and it is easy to miss.
 
 1. Your repo → **Actions** tab → **Update from template** (left sidebar) → **Run workflow**.
-2. It merges the latest template, **keeps your `chai.config.yaml` and `public/` exactly as they are**, checks the result still builds, and opens a **pull request**.
+2. It merges the latest template, **keeps your `chai.config.yaml` and every file in `public/` you changed or added** (your photo, your own social card, your CNAME), checks the result still builds, and opens a **pull request**. Template files in `public/` you never touched, such as the favicon, are updated to the template's newest version, and a template file you deleted stays deleted.
 3. Review the diff, and **Merge** — your page redeploys automatically.
 
 A green tick on the run means the update is *ready*, not that it is live: the update sits on a branch until you merge the pull request. Every run tells you what is left to do in its summary — open **Actions** → the run, and read the box at the top.

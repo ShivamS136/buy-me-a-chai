@@ -2,9 +2,11 @@ name: Update from template
 
 # Pull the latest buy-me-a-chai template into your fork — without a terminal
 # (ADR-031). Run it from the Actions tab: "Update from template" → Run workflow.
-# It merges the template, keeps YOUR chai.config.yaml and public/ untouched, checks
-# the result builds, and opens a pull request for you to review and merge — or, if you
-# tick "Apply straight to main", applies it and redeploys without asking (ADR-041).
+# It merges the template, keeps YOUR chai.config.yaml and every public/ file you
+# changed or added (template files you never touched, like the favicon, are updated —
+# ADR-051), checks the result builds, and opens a pull request for you to review and
+# merge — or, if you tick "Apply straight to main", applies it and redeploys without
+# asking (ADR-041).
 #
 # It never runs on a schedule: GitHub disables scheduled workflows after 60 days of
 # repository inactivity, and a donation page is inactive by design — a cron would
@@ -121,14 +123,55 @@ jobs:
           BRANCH="template-update"
           git switch -c "$BRANCH"
 
+          # >>> merge-and-keep-yours
+          # This block is extracted and run against real throwaway repos by
+          # scripts/update-template.test.ts — keep it self-contained, and keep the markers.
+          #
           # Prefer the template for code conflicts (-X theirs); --allow-unrelated-histories
           # covers the first-ever merge, when the fork shares no history with the template.
           # --no-commit lets us restore your files before the merge is recorded.
           git merge --no-commit --allow-unrelated-histories -X theirs template/main || true
 
-          # Your files always win: restore them from your branch tip (still HEAD here).
+          # Your config always wins: restore it from your branch tip (still HEAD here).
           git checkout HEAD -- chai.config.yaml 2>/dev/null || true
-          git checkout HEAD -- public 2>/dev/null || true
+
+          # public/ is shared ground (ADR-051): your avatar, card and CNAME live there,
+          # but so do files the template ships and improves — the favicon, the social
+          # card, the home-screen icon. Restoring the whole folder from HEAD kept every
+          # template file frozen at whatever version a fork started with, forever. So
+          # decide file by file instead:
+          #  * a file you have that is byte-identical to SOME version the template ever
+          #    shipped at that path is one you never touched → take the template's
+          #    current version. Matching against the template's whole history (not a
+          #    merge base) is what makes this work on the very first update, when a
+          #    repo made with "Use this template" shares no history with it at all;
+          #  * any other file you have — replaced, edited, or your own → yours, as is;
+          #  * a template file you don't have: if your history ever had it, you deleted
+          #    it on purpose (e.g. no og.png → no card, ADR-043) → stays deleted;
+          #    otherwise it is new in the template → added.
+          PUBLIC_UPDATED=""
+          while IFS= read -r -d '' f; do
+            ours="$(git rev-parse "HEAD:$f")"
+            if git cat-file -e "template/main:$f" 2>/dev/null \
+              && git log --format= --raw --no-abbrev --no-renames template/main -- "$f" \
+                | awk '{ print $3; print $4 }' | grep -Fx -- "$ours" >/dev/null; then
+              # (not grep -q: under pipefail an early exit can SIGPIPE awk and turn a
+              # match into a failure.)
+              git checkout template/main -- "$f"
+              if [ "$(git rev-parse "template/main:$f")" != "$ours" ]; then
+                PUBLIC_UPDATED="$PUBLIC_UPDATED- \`$f\`"$'\n'
+              fi
+            else
+              git checkout HEAD -- "$f"
+            fi
+          done < <(git ls-tree -r -z --name-only HEAD -- public)
+          while IFS= read -r -d '' f; do
+            git cat-file -e "HEAD:$f" 2>/dev/null && continue
+            if [ -n "$(git log -n 1 --format=%H HEAD -- "$f")" ]; then
+              git rm -q -f --ignore-unmatch -- "$f"
+            fi
+          done < <(git ls-tree -r -z --name-only template/main -- public)
+          # <<< merge-and-keep-yours
 
           WF_CHANGED="$(git diff --name-only HEAD template/main -- .github/workflows/ || true)"
 
@@ -172,6 +215,9 @@ jobs:
             echo "wf_help<<WF_EOF"
             echo "$WF_HELP"
             echo "WF_EOF"
+            echo "public_updated<<PUB_EOF"
+            echo "$PUBLIC_UPDATED"
+            echo "PUB_EOF"
           } >> "$GITHUB_OUTPUT"
 
           has_wf_changes() { [ -n "$(printf '%s' "$WF_CHANGED" | tr -d '[:space:]')" ]; }
@@ -248,10 +294,20 @@ jobs:
           BASE: ${{ steps.merge.outputs.base }}
           SHA: ${{ steps.merge.outputs.sha }}
           WF_HELP: ${{ steps.merge.outputs.wf_help }}
+          PUBLIC_UPDATED: ${{ steps.merge.outputs.public_updated }}
           UPSTREAM: ${{ inputs.upstream }}
           DIRECT: ${{ inputs.direct }}
         run: |
           set -euo pipefail
+
+          # One sentence about public/, shared by the direct-apply summary and the PR body.
+          PUBLIC_NOTE="Your \`chai.config.yaml\` is untouched, and so is every file in \`public/\` you changed or added — your avatar, your own social card, your CNAME."
+          if [ -n "$(printf '%s' "$PUBLIC_UPDATED" | tr -d '[:space:]')" ]; then
+            PUBLIC_NOTE="$PUBLIC_NOTE These template files you had never changed were updated to the template's latest:
+
+          $PUBLIC_UPDATED"
+          fi
+
           # Push the exact verified commit by SHA (not the local branch ref) via a tokened
           # URL. The token exists only in this step, after the untrusted verify step has
           # finished, and pushing the pinned SHA means a tampered local ref cannot be published.
@@ -302,7 +358,7 @@ jobs:
                 echo ""
                 echo "$DEPLOY"
                 echo ""
-                echo "Your \`chai.config.yaml\` and everything in \`public/\` are untouched."
+                echo "$PUBLIC_NOTE"
                 echo "To undo it: revert commit \`${SHA}\` on \`${BASE}\`."
                 # Without a PR body to carry it, this is the only place the stripped
                 # workflow list can appear.
@@ -349,7 +405,9 @@ jobs:
 
           BODY="Automated update from the template \`$UPSTREAM\`.
 
-          Your \`chai.config.yaml\` is untouched, and every file you have in \`public/\` was kept exactly as it is — your avatar, your social card, your CNAME. The template may *add* a new file there; it can never overwrite or delete yours. \`pnpm verify\` passed on the merge.
+          $PUBLIC_NOTE
+
+          \`pnpm verify\` passed on the merge.
 
           Review the diff and merge when it looks good. (If you have edited component source yourself, those files were overwritten with the template's — that path is for creators who only edit config; a developer resolves their own merges.)"
 

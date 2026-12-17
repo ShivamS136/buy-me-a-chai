@@ -108,7 +108,7 @@ Constraints any redesign must keep:
 | No creator name, no amounts, no accent | One file, every clone. `chai.presets` are creator-configurable, so a price on the card would advertise a tier the page may not offer |
 | No QR, no receipt, no confirmation | Hard rule 2 — and a QR-shaped mark on a payment card invites scanning something that is not a payment |
 
-A creator replaces `public/og.png` with their own 1200×630 file; no config edit, and `update-template.yml` restores `public/` verbatim so it survives template pulls. Source and regeneration steps: `scripts/og-card.html`.
+A creator replaces `public/og.png` with their own 1200×630 file; no config edit, and `update-template.yml` keeps a replaced card through template pulls, while an untouched one is updated to the template's newest (ADR-051). Source and regeneration steps: `scripts/og-card.html`.
 
 ## v1 widget notes (forward-looking, don't build in v0)
 - The payment card section above becomes `<chai-widget>` — that's why it's a self-contained 480px card with its own tokens.
