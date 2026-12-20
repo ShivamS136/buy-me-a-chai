@@ -8,6 +8,8 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+## [1.1.4] — 2026-12-20
+
 ### Changed
 - **New default chai tiers:** ☕ Cutting chai · ₹20, ☕🍪 Cutting chai + biscuit · ₹50, ☕🥟 Full chai + samosa · ₹100. They replace "Chai for me and you" and "2 chai + chips". If your `chai.config.yaml` lists its own `presets`, nothing changes for you; only pages that rely on the defaults see the new tiers.
 
@@ -71,7 +73,8 @@ First public release: a zero-commission, self-hosted UPI donation page. Fork the
 
 UPI QR path confirmed on GPay and PhonePe on real devices.
 
-[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.4...HEAD
+[1.1.4]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.3...v1.1.4
 [1.1.3]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...v1.1.1
