@@ -78,7 +78,7 @@ describe.skipIf(process.env.CHAI_CANONICAL !== '1')('the template example', () =
     // Branding defaults to the maker's own values (ADR-032), so a fork that never
     // touches it still credits the template.
     expect(config.branding.maker.name).toBe('Shivam Sharma');
-    expect(config.branding.maker.supportUrl).toBe('https://shivams136.github.io/my-chai');
+    expect(config.branding.maker.supportUrl).toBe('https://shivams136.github.io/chai-for-me/');
     expect(config.branding.project.name).toBe('buy-me-a-chai');
     expect(config.branding.project.repoUrl).toBe('https://github.com/shivams136/buy-me-a-chai');
     expect(config.branding.project.templateUrl).toBe(
