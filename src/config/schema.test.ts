@@ -859,7 +859,7 @@ describe('branding', () => {
     expect(branding).toEqual({
       maker: {
         name: 'Shivam Sharma',
-        supportUrl: 'https://shivams136.github.io/my-chai',
+        supportUrl: 'https://shivams136.github.io/chai-for-me/',
       },
       project: {
         name: 'buy-me-a-chai',

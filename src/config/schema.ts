@@ -591,7 +591,7 @@ const makerSchema = z
       .default('Shivam Sharma'),
     supportUrl: httpUrl()
       .describe('The author’s own support page — Buy Me a Coffee, Ko-fi, GitHub Sponsors, …')
-      .default('https://shivams136.github.io/my-chai'),
+      .default('https://shivams136.github.io/chai-for-me/'),
   })
   .prefault({});
 

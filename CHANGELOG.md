@@ -11,6 +11,8 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 ### Added
 - **Showcase.** [SHOWCASE.md](SHOWCASE.md) lists live pages built from this template. To add yours, open a pull request on the template repo that adds one row with your page and, optionally, your repo. You can do it all in GitHub's web editor ([how](SHOWCASE.md#add-your-page)).
 
+### Fixed
+- **The footer's "Support Shivam Sharma" link works again.** Its default pointed to a page that doesn't exist; it now opens the template author's real support page. If you set `branding.maker.supportUrl` yourself, nothing changes for you.
 
 ## [1.1.2] — 2026-12-17
 
