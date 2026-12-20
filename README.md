@@ -16,6 +16,8 @@ A self-hosted "Buy Me a Chai" page for Indian creators. Create a repo from the t
 
 **🔗 [Live demo](https://shivams136.github.io/buy-me-a-chai/)** — this repo, deployed as-is
 
+**☕ Real-world example: [chai-for-me](https://shivams136.github.io/chai-for-me/)** — my own support page, built from this template ([source repo](https://github.com/ShivamS136/chai-for-me)). Compare it with the demo to see how much one config file changes. More pages from other creators are in the [Showcase](SHOWCASE.md).
+
 ## Features
 
 - 🪙 **True 0% fees** — plain UPI P2P (`upi://pay` intents). We can't take a cut of what we never touch.
@@ -59,6 +61,12 @@ Two people are involved in every deployed page, and the code names them consiste
 
 To rebrand: override the `branding` block in [`chai.config.yaml`](chai.config.yaml) — no code change. To remove the links entirely: delete them from `Masthead.tsx` / `Footer.tsx`. The code is public — the branding is the only ask of a free project.
 
+## Built with buy-me-a-chai
+
+Live pages from creators using this template are listed in **[SHOWCASE.md](SHOWCASE.md)**.
+
+**Built your own page?** Add it. Open a pull request on this repo that adds a row to [SHOWCASE.md](SHOWCASE.md) with your page and, if you like, your repo. You can do the whole thing in GitHub's web editor, no cloning needed: [how to add your page](SHOWCASE.md#add-your-page). Entries are added by creators themselves and aren't vetted, so the list grows only through your PRs.
+
 ## Documentation
 
 | | |
@@ -73,6 +81,7 @@ To rebrand: override the `branding` block in [`chai.config.yaml`](chai.config.ya
 | [ROADMAP.md](docs/ROADMAP.md) | v0 → v1 → v2 |
 | [CHANGELOG.md](CHANGELOG.md) | What changed in each release, and how to update |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | PRs welcome — start here |
+| [SHOWCASE.md](SHOWCASE.md) | Pages built from this template — add yours |
 
 ## Tech
 
@@ -88,4 +97,8 @@ MIT © [Shivam Sharma](https://github.com/shivams136)
 
 ---
 
-*If this project saved you a platform commission, you know exactly what kind of page to thank me on.* ☕
+## Support this project
+
+If this project saved you a platform commission, you know exactly what kind of page to thank me on: **[buy me a chai ☕](https://shivams136.github.io/chai-for-me/)**. It runs on this very template, so your chai goes straight to my UPI, with no middleman and 0% commission.
+
+A ⭐ on the repo helps too.

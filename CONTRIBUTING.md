@@ -9,6 +9,7 @@ Thanks for helping keep chai commission-free. ☕
 
 ## Most-wanted contributions
 
+- **Your page in the showcase.** Built a support page from this template? Add a row to [SHOWCASE.md](SHOWCASE.md). It's a one-file PR you can make in GitHub's web editor, and the PR checklist below doesn't apply. See [Add your page](SHOWCASE.md#add-your-page).
 - **UPI app compatibility reports** — test your device/app combo against the matrix in `docs/COMPAT.md` and PR your results. Highest-value, zero-code contribution.
 - **Analytics adapters** — Umami, Plausible, GoatCounter behind the `AnalyticsAdapter` interface (`src/analytics/types.ts`). Rules: lazy-load, zero bytes when disabled, only the three contract events, never donor message content.
 - **Themes** — token presets; must pass AA contrast in light and dark.

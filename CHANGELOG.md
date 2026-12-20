@@ -8,6 +8,10 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+### Added
+- **Showcase.** [SHOWCASE.md](SHOWCASE.md) lists live pages built from this template. To add yours, open a pull request on the template repo that adds one row with your page and, optionally, your repo. You can do it all in GitHub's web editor ([how](SHOWCASE.md#add-your-page)).
+
+
 ## [1.1.2] — 2026-12-17
 
 ### Changed
