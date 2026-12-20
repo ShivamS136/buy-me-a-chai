@@ -8,6 +8,8 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+## [1.1.3] — 2026-12-20
+
 ### Added
 - **Showcase.** [SHOWCASE.md](SHOWCASE.md) lists live pages built from this template. To add yours, open a pull request on the template repo that adds one row with your page and, optionally, your repo. You can do it all in GitHub's web editor ([how](SHOWCASE.md#add-your-page)).
 
@@ -66,7 +68,8 @@ First public release: a zero-commission, self-hosted UPI donation page. Fork the
 
 UPI QR path confirmed on GPay and PhonePe on real devices.
 
-[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/ShivamS136/buy-me-a-chai/compare/v1.0.0...v1.1.0
