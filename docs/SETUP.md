@@ -22,7 +22,7 @@ Open the file in GitHub's web editor (press `.` in your repo for the browser VS 
 - `works` — link your projects (or delete the list to hide the section).
 - `chai.presets` — your one-tap amounts, up to four. Each has a `label` and an `amount` in ₹, and
   the label is what sells it: "Cutting chai · ₹20" gets tapped far more often than a bare number.
-  Each tier also takes an optional `emoji` (up to 3, e.g. `☕☕🍟`) shown above the label — pure
+  Each tier also takes an optional `emoji` (up to 3, e.g. `☕🥟`) shown above the label — pure
   decoration, so screen readers skip it and a chip without one is perfectly fine.
   The shipped ladder (₹20 / ₹50 / ₹100) is a fine starting point — rename it to your own shop.
 - Drop your photo at `public/avatar.png` (square, ≥ 256px) or remove the `avatar` line for an initials avatar.

@@ -333,7 +333,7 @@ const workSchema = z.strictObject({
 const GRAPHEME_SEGMENTER = new Intl.Segmenter('en', { granularity: 'grapheme' });
 
 /**
- * The chip's decorative glyph — "☕", "☕☕🍟".
+ * The chip's decorative glyph — "☕", "☕🍪".
  *
  * Counted in **grapheme clusters**, not code points or UTF-16 units: a single
  * visible emoji can be five code points (ZWJ sequences) or two (flags), and a
@@ -369,9 +369,7 @@ const presetSchema = z.strictObject({
     }),
   amount: rupeeInt(1, 100_000).describe('What this chip pays, in whole rupees (e.g. 20).'),
   emoji: emojiSchema
-    .describe(
-      'Optional glyph shown above the label — e.g. “☕” or “☕☕🍟”. 3 max, decorative only.',
-    )
+    .describe('Optional glyph shown above the label — e.g. “☕” or “☕🍪”. 3 max, decorative only.')
     .optional(),
 });
 
@@ -407,8 +405,8 @@ const presetsSchema = z
   .transform((arr) => [...arr].sort((a, b) => a.amount - b.amount))
   .default([
     { label: 'Cutting chai', amount: 20, emoji: '☕' },
-    { label: 'Chai for me and you', amount: 50, emoji: '☕☕' },
-    { label: '2 chai + chips', amount: 100, emoji: '☕☕🍟' },
+    { label: 'Chai + biscuit', amount: 50, emoji: '☕🍪' },
+    { label: 'Chai + samosa', amount: 100, emoji: '☕🥟' },
   ]);
 
 /**

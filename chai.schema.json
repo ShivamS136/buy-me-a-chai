@@ -106,7 +106,7 @@
                 "description": "What this chip pays, in whole rupees (e.g. 20)."
               },
               "emoji": {
-                "description": "Optional glyph shown above the label — e.g. “☕” or “☕☕🍟”. 3 max, decorative only.",
+                "description": "Optional glyph shown above the label — e.g. “☕” or “☕🍪”. 3 max, decorative only.",
                 "type": "string"
               }
             },

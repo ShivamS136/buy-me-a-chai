@@ -17,8 +17,8 @@ const { track } = await import('../analytics/index.ts');
  */
 const PRESETS = [
   { label: 'Cutting chai', amount: 20, emoji: '☕' },
-  { label: 'Chai for me and you', amount: 50, emoji: '☕☕' },
-  { label: '2 chai + chips', amount: 100, emoji: '☕☕🍟' },
+  { label: 'Chai + biscuit', amount: 50, emoji: '☕🍪' },
+  { label: 'Chai + samosa', amount: 100, emoji: '☕🥟' },
 ];
 
 const configFor = (overrides: Partial<ChaiConfigInput> = {}): ChaiConfig =>
@@ -43,7 +43,7 @@ const qrAltAmount = (): string => {
 
 /**
  * Chips are addressed by the label a donor actually reads. A function matcher,
- * not a regex: tier names are creator prose and "2 chai + chips" is a valid one.
+ * not a regex: tier names are creator prose and "Chai + samosa" is a valid one.
  */
 const chip = (label: string): HTMLElement =>
   screen.getByRole('radio', { name: (name: string) => name.startsWith(`${label},`) });
@@ -62,23 +62,23 @@ describe('PaymentCard — amount selection (P0.3)', () => {
   it('renders one chip per configured preset, named and priced', () => {
     setup();
     expect(screen.getAllByRole('radio')).toHaveLength(3);
-    expect(chip('Chai for me and you')).toHaveAccessibleName('Chai for me and you, ₹50');
-    expect(screen.getByText('2 chai + chips')).toBeInTheDocument();
+    expect(chip('Chai + biscuit')).toHaveAccessibleName('Chai + biscuit, ₹50');
+    expect(screen.getByText('Chai + samosa')).toBeInTheDocument();
   });
 
   it('regenerates the QR when a different preset is chosen', async () => {
     const user = setup();
-    await user.click(chip('2 chai + chips'));
-    expect(chip('2 chai + chips')).toBeChecked();
+    await user.click(chip('Chai + samosa'));
+    expect(chip('Chai + samosa')).toBeChecked();
     expect(chip('Cutting chai')).not.toBeChecked();
     expect(qrAltAmount()).toBe('100');
   });
 
   it('shows the emoji as decoration, keeping it out of the accessible name', () => {
     setup();
-    expect(screen.getByText('☕☕🍟')).toBeInTheDocument();
+    expect(screen.getByText('☕🥟')).toBeInTheDocument();
     // A screen reader hears the label and the price, never "coffee coffee fries".
-    expect(chip('2 chai + chips')).toHaveAccessibleName('2 chai + chips, ₹100');
+    expect(chip('Chai + samosa')).toHaveAccessibleName('Chai + samosa, ₹100');
   });
 
   it('renders a chip with no emoji at all', () => {
@@ -106,7 +106,7 @@ describe('PaymentCard — amount selection (P0.3)', () => {
     expect(chip('Cutting chai')).toHaveFocus();
 
     await user.keyboard('{ArrowRight}');
-    expect(chip('Chai for me and you')).toBeChecked();
+    expect(chip('Chai + biscuit')).toBeChecked();
     expect(qrAltAmount()).toBe('50');
 
     // Wrapping is part of the native radiogroup contract.
@@ -119,8 +119,8 @@ describe('PaymentCard — amount selection (P0.3)', () => {
     await user.tab();
     expect(chip('Cutting chai')).toHaveFocus();
     await user.tab();
-    expect(chip('Chai for me and you')).not.toHaveFocus();
-    expect(chip('2 chai + chips')).not.toHaveFocus();
+    expect(chip('Chai + biscuit')).not.toHaveFocus();
+    expect(chip('Chai + samosa')).not.toHaveFocus();
   });
 
   it('pays the custom amount once one is typed', async () => {
@@ -140,7 +140,7 @@ describe('PaymentCard — amount selection (P0.3)', () => {
     const user = setup();
     const custom = screen.getByLabelText(strings.customAmountLabel);
     await user.type(custom, '777');
-    await user.click(chip('Chai for me and you'));
+    await user.click(chip('Chai + biscuit'));
     expect(custom).toHaveValue('');
     expect(qrAltAmount()).toBe('50');
   });
@@ -251,7 +251,7 @@ describe('PaymentCard — donor message (P0.4)', () => {
 describe('PaymentCard — analytics (P0.11)', () => {
   it('reports a preset chip immediately, as one deliberate act', async () => {
     const user = setup();
-    await user.click(chip('Chai for me and you'));
+    await user.click(chip('Chai + biscuit'));
 
     expect(track).toHaveBeenCalledExactlyOnceWith({
       name: 'amount_selected',
@@ -304,7 +304,7 @@ describe('PaymentCard — analytics (P0.11)', () => {
   it('never puts the donor message into an event (hard rule 5)', async () => {
     const user = setup();
     await user.type(screen.getByLabelText(strings.messageLabel), 'from Ananya');
-    await user.click(chip('2 chai + chips'));
+    await user.click(chip('Chai + samosa'));
 
     expect(JSON.stringify(vi.mocked(track).mock.calls)).not.toContain('Ananya');
   });

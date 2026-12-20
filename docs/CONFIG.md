@@ -33,12 +33,12 @@ chai:                                 # the whole block is optional — every fi
     - label: Cutting chai             # required, ≤ 24 chars — what the chip says
       amount: 20                      # required, integer ₹, 1–100000
       emoji: ☕                        # optional decoration, ≤ 3 glyphs; omit for text only
-    - label: Chai for me and you
+    - label: Chai + biscuit
       amount: 50
-      emoji: ☕☕
-    - label: 2 chai + chips
+      emoji: ☕🍪
+    - label: Chai + samosa
       amount: 100
-      emoji: ☕☕🍟
+      emoji: ☕🥟
   allowCustomAmount: true             # default true
   maxAmountWarning: 100000            # soft warn threshold, default 100000
   defaultNote: Thanks for the great work ☕   # ≤ 60 chars — used when a donor leaves the message empty

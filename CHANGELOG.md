@@ -8,6 +8,9 @@ To get a release, run **Update from template** from your repo's Actions tab ([SE
 
 ## [Unreleased]
 
+### Changed
+- **New default chai tiers:** ☕ Cutting chai · ₹20, ☕🍪 Chai + biscuit · ₹50, ☕🥟 Chai + samosa · ₹100. They replace "Chai for me and you" and "2 chai + chips". If your `chai.config.yaml` lists its own `presets`, nothing changes for you; only pages that rely on the defaults see the new tiers.
+
 ## [1.1.3] — 2026-12-20
 
 ### Added

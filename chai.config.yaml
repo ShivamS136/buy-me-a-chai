@@ -45,12 +45,12 @@ chai:
     - label: Cutting chai
       amount: 20
       emoji: ☕
-    - label: Chai for me and you
+    - label: Chai + biscuit
       amount: 50
-      emoji: ☕☕
-    - label: 2 chai + chips
+      emoji: ☕🍪
+    - label: Chai + samosa
       amount: 100
-      emoji: ☕☕🍟
+      emoji: ☕🥟
   allowCustomAmount: true
   maxAmountWarning: 100000
   # Attached to the payment when a donor leaves the message field empty.
