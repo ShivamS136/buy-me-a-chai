@@ -65,8 +65,8 @@ describe.skipIf(process.env.CHAI_CANONICAL !== '1')('the template example', () =
     const { config } = parseConfig(shippedConfig);
     expect(config.chai.presets).toEqual([
       { label: 'Cutting chai', amount: 20, emoji: '☕' },
-      { label: 'Chai + biscuit', amount: 50, emoji: '☕🍪' },
-      { label: 'Chai + samosa', amount: 100, emoji: '☕🥟' },
+      { label: 'Cutting chai + biscuit', amount: 50, emoji: '☕🍪' },
+      { label: 'Full chai + samosa', amount: 100, emoji: '☕🥟' },
     ]);
     expect(config.chai.allowCustomAmount).toBe(true);
     expect(config.chai.maxAmountWarning).toBe(100_000);

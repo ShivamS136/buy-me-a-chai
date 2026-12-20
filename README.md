@@ -23,7 +23,7 @@ A self-hosted "Buy Me a Chai" page for Indian creators. Create a repo from the t
 - 🪙 **True 0% fees** — plain UPI P2P (`upi://pay` intents). We can't take a cut of what we never touch.
 - ⚡ **Live in ~15 min** — template repo → edit `chai.config.yaml` → push. [Setup guide](docs/SETUP.md).
 - 📱 **Works on every device** — the live QR and Copy-UPI-ID lead everywhere, because they work in every UPI app. Phones also get an experimental one-tap **Pay directly** button, clearly labelled, since most UPI apps block browser payments to a personal UPI ID.
-- ☕ **Chai-priced presets** — name your own tiers ("Cutting chai · ₹20", "Chai + samosa · ₹100"); donors tap one or enter a custom amount, with a personal message.
+- ☕ **Chai-priced presets** — name your own tiers ("Cutting chai · ₹20", "Full chai + samosa · ₹100"); donors tap one or enter a custom amount, with a personal message.
 - 🧾 **Typed config, loud failures** — Zod-validated; a typo'd UPI ID fails the build, not your donors.
 - 📊 **Optional, privacy-first analytics** — off by default, and off means *absent*: a default build contains no tracking code to audit. Turn it on and you get three events, with autocapture and session recording switched off. No donor data, ever.
 - 🧩 **Embeddable widget** *(v1, in progress)* — `<chai-widget>` web component for any site.

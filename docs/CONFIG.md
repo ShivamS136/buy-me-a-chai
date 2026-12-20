@@ -33,10 +33,10 @@ chai:                                 # the whole block is optional — every fi
     - label: Cutting chai             # required, ≤ 24 chars — what the chip says
       amount: 20                      # required, integer ₹, 1–100000
       emoji: ☕                        # optional decoration, ≤ 3 glyphs; omit for text only
-    - label: Chai + biscuit
+    - label: Cutting chai + biscuit
       amount: 50
       emoji: ☕🍪
-    - label: Chai + samosa
+    - label: Full chai + samosa
       amount: 100
       emoji: ☕🥟
   allowCustomAmount: true             # default true

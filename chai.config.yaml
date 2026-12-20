@@ -45,10 +45,10 @@ chai:
     - label: Cutting chai
       amount: 20
       emoji: ☕
-    - label: Chai + biscuit
+    - label: Cutting chai + biscuit
       amount: 50
       emoji: ☕🍪
-    - label: Chai + samosa
+    - label: Full chai + samosa
       amount: 100
       emoji: ☕🥟
   allowCustomAmount: true

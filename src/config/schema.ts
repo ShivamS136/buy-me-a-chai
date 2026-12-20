@@ -405,8 +405,8 @@ const presetsSchema = z
   .transform((arr) => [...arr].sort((a, b) => a.amount - b.amount))
   .default([
     { label: 'Cutting chai', amount: 20, emoji: '☕' },
-    { label: 'Chai + biscuit', amount: 50, emoji: '☕🍪' },
-    { label: 'Chai + samosa', amount: 100, emoji: '☕🥟' },
+    { label: 'Cutting chai + biscuit', amount: 50, emoji: '☕🍪' },
+    { label: 'Full chai + samosa', amount: 100, emoji: '☕🥟' },
   ]);
 
 /**
